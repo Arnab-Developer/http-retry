@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using WebApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,13 +35,3 @@ app.MapGet("/weatherforecast", (IOptionsMonitor<FlagSettings> options) =>
 });
 
 app.Run();
-
-internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
-
-internal record FlagSettings
-{
-    public bool Flag1 { get; init; }
-}
