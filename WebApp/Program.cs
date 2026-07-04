@@ -12,7 +12,7 @@ builder.Services.AddResiliencePipeline("default", x =>
     x.AddRetry(new RetryStrategyOptions()
     {
         ShouldHandle = new PredicateBuilder().Handle<Exception>(),
-        MaxRetryAttempts = 5,
+        MaxRetryAttempts = 3,
         Delay = TimeSpan.FromSeconds(2)
     })
     .AddCircuitBreaker(new CircuitBreakerStrategyOptions()
@@ -20,7 +20,7 @@ builder.Services.AddResiliencePipeline("default", x =>
         ShouldHandle = new PredicateBuilder().Handle<Exception>(),
         FailureRatio = 0.5,
         SamplingDuration = TimeSpan.FromSeconds(30),
-        MinimumThroughput = 3,
+        MinimumThroughput = 5,
         BreakDuration = TimeSpan.FromSeconds(30),
 
         OnOpened = args =>
