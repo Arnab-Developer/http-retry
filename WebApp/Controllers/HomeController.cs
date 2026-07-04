@@ -12,7 +12,7 @@ public class HomeController : Controller
     private readonly ResiliencePipelineProvider<string> _pipelineProvider;
 
     public HomeController(
-        ILogger<HomeController> logger, 
+        ILogger<HomeController> logger,
         HttpClient httpClient,
         ResiliencePipelineProvider<string> pipelineProvider)
     {
