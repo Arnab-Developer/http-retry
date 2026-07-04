@@ -35,8 +35,3 @@ app.MapGet("/weatherforecast", (IOptionsMonitor<FlagSettings> options) =>
 });
 
 app.Run();
-
-internal record FlagSettings
-{
-    public bool Flag1 { get; init; }
-}
